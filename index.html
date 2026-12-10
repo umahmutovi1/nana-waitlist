@@ -13,6 +13,8 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--cream);color:var(--plum);font:17px/1.55 Manrope,system-ui,sans-serif}
 a{color:var(--peach)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+#join{scroll-margin-top:12px}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
@@ -196,6 +198,13 @@ footer{padding:30px 0 40px;font-size:14px;opacity:.8}
   }
   emailEl.addEventListener('blur', () => { if (emailEl.value.trim()) checkEmail(true); });
   emailEl.addEventListener('input', () => { if (emailEl.getAttribute('aria-invalid') === 'true') checkEmail(true); });
+
+  document.querySelector('.cta').addEventListener('click', (e) => {
+    e.preventDefault();
+    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById('join').scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+    setTimeout(() => f.name.focus({ preventScroll: true }), smooth ? 700 : 0);
+  });
 
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
