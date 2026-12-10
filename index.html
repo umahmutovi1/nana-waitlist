@@ -57,6 +57,9 @@ label{display:block;font-weight:700;margin:16px 0 6px;font-size:16px}
 label .opt{font-weight:400;opacity:.7}
 input[type=text],input[type=email]{width:100%;font:16px Manrope,sans-serif;padding:13px 14px;border:2px solid var(--line);border-radius:12px;background:var(--cream);color:var(--plum)}
 input:focus{outline:none;border-color:var(--peach)}
+input[aria-invalid=true]{border-color:#b3261e;background:#fff5f4}
+.field-err{color:#b3261e;font-size:14px;font-weight:600;margin:6px 0 0;min-height:0}
+.field-err:empty{display:none}
 fieldset{border:0;padding:0;margin:16px 0 0}
 legend{font-weight:700;margin-bottom:8px;font-size:16px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
@@ -112,7 +115,8 @@ footer{padding:30px 0 40px;font-size:14px;opacity:.8}
         <input id="name" name="name" type="text" autocomplete="name" required>
 
         <label for="email">Email</label>
-        <input id="email" name="email" type="email" autocomplete="email" required>
+        <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-err">
+        <p class="field-err" id="email-err" aria-live="polite"></p>
 
         <label for="where">Where do you live? <span class="opt">(city, country)</span></label>
         <input id="where" name="where" type="text" placeholder="e.g. Munich, Germany">
@@ -155,7 +159,7 @@ footer{padding:30px 0 40px;font-size:14px;opacity:.8}
         <p class="msg" id="msg" role="status" aria-live="polite"></p>
       </form>
       <div class="done" id="done" role="status">
-        <b>Thank you! 🧡</b>
+        <b>Thank you!</b>
         You're on the list. We'll be in touch before the pilot starts.
       </div>
     </div>
@@ -176,15 +180,35 @@ footer{padding:30px 0 40px;font-size:14px;opacity:.8}
   const msg = document.getElementById('msg');
   const done = document.getElementById('done');
 
+  const emailEl = document.getElementById('email');
+  const emailErr = document.getElementById('email-err');
+  const EMAIL_RE = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[a-z]{2,}$/i;
+  function checkEmail(show) {
+    const v = emailEl.value.trim();
+    let err = '';
+    if (!v) err = 'Please add your email.';
+    else if (!EMAIL_RE.test(v)) err = 'That email doesn\u2019t look right. Check for typos, e.g. name@gmail.com';
+    if (show || !err) {
+      emailErr.textContent = err;
+      emailEl.setAttribute('aria-invalid', err ? 'true' : 'false');
+    }
+    return !err;
+  }
+  emailEl.addEventListener('blur', () => { if (emailEl.value.trim()) checkEmail(true); });
+  emailEl.addEventListener('input', () => { if (emailEl.getAttribute('aria-invalid') === 'true') checkEmail(true); });
+
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
     msg.className = 'msg'; msg.textContent = '';
-    const name = f.name.value.trim(), email = f.email.value.trim();
-    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    const name = f.name.value.trim();
+    const emailOk = checkEmail(true);
+    if (!name) {
       msg.className = 'msg err';
-      msg.textContent = 'Please add your name and a valid email.';
+      msg.textContent = 'Please add your name.';
+      f.name.focus();
       return;
     }
+    if (!emailOk) { emailEl.focus(); return; }
     if (!FORM_ENDPOINT) {
       msg.className = 'msg err';
       msg.textContent = 'The form is not connected yet.';
