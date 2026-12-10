@@ -118,11 +118,11 @@ footer{padding:30px 0 40px;font-size:14px;opacity:.8}
         <input id="where" name="where" type="text" placeholder="e.g. Munich, Germany">
 
         <fieldset>
-          <legend>Who is it for?</legend>
+          <legend>Who is it for? <span class="opt" style="font-weight:400">(pick any)</span></legend>
           <div class="opts">
-            <label><input type="radio" name="for" value="My parent or grandparent"> My parent or grandparent</label>
-            <label><input type="radio" name="for" value="Myself"> Myself</label>
-            <label><input type="radio" name="for" value="Someone else"> Someone else</label>
+            <label><input type="checkbox" name="for" value="My parent or grandparent"> My parent or grandparent</label>
+            <label><input type="checkbox" name="for" value="Myself"> Myself</label>
+            <label><input type="checkbox" name="for" value="Someone else"> Someone else</label>
           </div>
         </fieldset>
 
@@ -138,13 +138,17 @@ footer{padding:30px 0 40px;font-size:14px;opacity:.8}
         </fieldset>
 
         <fieldset>
-          <legend>Would you pay €39 / month for a weekly visit + check-in?</legend>
+          <legend>How do you make sure she's okay today? <span class="opt" style="font-weight:400">(pick any)</span></legend>
           <div class="opts">
-            <label><input type="radio" name="price" value="Yes"> Yes</label>
-            <label><input type="radio" name="price" value="Maybe"> Maybe</label>
-            <label><input type="radio" name="price" value="No"> No</label>
+            <label><input type="checkbox" name="today" value="I call her"> I call her</label>
+            <label><input type="checkbox" name="today" value="Relatives or neighbours help"> Relatives or neighbours help</label>
+            <label><input type="checkbox" name="today" value="I send money or parcels"> I send money or parcels</label>
+            <label><input type="checkbox" name="today" value="I pay someone"> I pay someone</label>
+            <label><input type="checkbox" name="today" value="I travel home"> I travel home</label>
+            <label><input type="checkbox" name="today" value="Other"> Other</label>
           </div>
         </fieldset>
+
 
         <button type="submit" id="btn">Join the waitlist</button>
         <p class="fine">We'll only use your details to contact you about the NANA pilot. No spam.</p>
@@ -187,9 +191,11 @@ footer{padding:30px 0 40px;font-size:14px;opacity:.8}
       return;
     }
     const data = new FormData(f);
-    const needs = data.getAll('needs');
-    data.delete('needs');
-    data.append('needs', needs.join(', '));
+    for (const k of ['for', 'needs', 'today']) {
+      const v = data.getAll(k);
+      data.delete(k);
+      data.append(k, v.join(', '));
+    }
     data.append('_subject', 'NANA waitlist: ' + name);
     btn.disabled = true; btn.textContent = 'Sending…';
     try {
