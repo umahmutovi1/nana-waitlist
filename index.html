@@ -51,6 +51,28 @@ h2{font:700 clamp(28px,4vw,40px)/1.1 Sora,sans-serif;margin:0 0 24px;text-wrap:b
 .chips span{background:var(--blush);border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px}
 @media(max-width:700px){.steps{grid-template-columns:1fr}}
 
+
+/* one call */
+.onecall{background:var(--plum);color:var(--cream)}
+.oc-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
+.eyebrow{color:var(--peach);font-weight:700;font-size:15px;margin:0 0 10px}
+.onecall h2{color:var(--cream);margin-bottom:16px}
+.onecall p.lead{font-size:clamp(17px,2vw,19px);opacity:.92;margin:0 0 22px;max-width:32em}
+.compare{display:grid;gap:10px;margin:0 0 6px}
+.compare div{border-radius:14px;padding:14px 16px;font-size:16px}
+.compare .before{background:rgba(255,248,243,.08);border:1px dashed rgba(255,248,243,.35)}
+.compare .after{background:var(--peach);color:var(--plum);font-weight:700}
+.compare b{display:block;font-size:13px;letter-spacing:.04em;margin-bottom:2px;opacity:.85}
+.phone{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.phone svg{flex:none}
+.phone span{font:700 clamp(26px,3.4vw,34px)/1.1 Sora,sans-serif}
+.services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:0}
+.services li{background:var(--cream);color:var(--plum);border-radius:14px;padding:14px 16px;font-weight:700;display:flex;gap:10px;align-items:center;min-height:56px}
+.services li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--peach);flex:none}
+.services li.more{grid-column:1/-1;justify-content:center;background:transparent;color:var(--cream);border:2px dashed rgba(255,248,243,.4);font-weight:600}
+.services li.more::before{display:none}
+@media(max-width:700px){.oc-grid{grid-template-columns:1fr;gap:26px}}
+
 /* form */
 .formband{background:var(--blush)}
 .card{background:#fff;border-radius:20px;padding:clamp(22px,4vw,40px);max-width:640px;margin:0 auto;border:2px solid var(--line)}
@@ -102,7 +124,32 @@ footer{padding:30px 0 40px;font-size:14px;opacity:.8}
       <li><span>2</span><b>The same face knocks</b>Every week the same person brings her basket, the mail and a look around.</li>
       <li><span>3</span><b>You get proof</b>A photo and a short check-in, so you know she is okay.</li>
     </ol>
-    <div class="chips"><span>Groceries</span><span>Pharmacy run</span><span>Bills &amp; mail</span><span>Cleaning</span><span>Repairs</span><span>Care</span><span>Coffee &amp; a chat</span></div>
+  </div>
+</section>
+
+
+<section class="band onecall" id="one-call">
+  <div class="wrap oc-grid">
+    <div>
+      <p class="eyebrow">Whatever she needs</p>
+      <h2>One call. A whole team shows up.</h2>
+      <p class="lead">Nana doesn't need an app or fifty phone numbers. She calls one number and we send someone we trust. Her family's NANA balance has already paid.</p>
+      <div class="compare">
+        <div class="before"><b>TODAY</b>A plumber, a cleaner, a nurse, someone to carry the shopping. Six strangers, six numbers, six prices.</div>
+        <div class="after"><b>WITH NANA</b>One call. A vetted NANA team, and the same familiar face every week.</div>
+      </div>
+    </div>
+    <div>
+      <div class="phone">
+        <svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true"><rect x="18" y="8" width="20" height="40" rx="5" stroke="#F08A5D" stroke-width="3"/><path d="M28 32c-3-2-5-4-5-6.5a2.8 2.8 0 0 1 5-1.7 2.8 2.8 0 0 1 5 1.7C33 28 31 30 28 32z" fill="#F08A5D"/><path d="M11 18c-3 5-3 15 0 20M6 14c-5 8-5 20 0 28M45 18c3 5 3 15 0 20M50 14c5 8 5 20 0 28" stroke="#F08A5D" stroke-width="3" stroke-linecap="round"/></svg>
+        <span>One number. Everything she needs.</span>
+      </div>
+      <ul class="services">
+        <li>Groceries</li><li>Pharmacy run</li><li>Bills &amp; mail</li><li>Cleaning</li>
+        <li>Repairs &amp; handyman</li><li>Nurse visits</li><li>Carer</li><li>Doctor visits</li>
+        <li>Coffee &amp; a chat</li><li>Emergency help</li><li class="more">and more, just ask</li>
+      </ul>
+    </div>
   </div>
 </section>
 
